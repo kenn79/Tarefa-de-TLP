@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <title>TO DO LIST</title>
+</head>
+<body>
+    <div class="painel-tarefas">
+        <header>
+            <h1>Minhas Tarefas</h1>
+            <span id="data-hoje"></span>
+
+            <nav class="barra-filtros">
+                <ul class="lista-filtros">
+                    <li class="item-filtro">
+                        <button type="button" class="botao-filtro ativo" data-filtro="todas">
+                            Todas
+                        </button>
+                    </li>
+                    <li class="item-filtro">
+                        <button type="button" class="botao-filtro" data-filtro="por-fazer">
+                            Por fazer
+                        </button>
+                    </li>
+                    <li class="item-filtro">
+                        <button type="button" class="botao-filtro" data-filtro="concluida">
+                            Concluída
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="lista-tarefas"></main>
+
+        <footer>
+            <form id="formulario-tarefa">
+                <div class="campo-adicionar-tarefa">
+                    <span>+</span>
+                    <input
+                        type="text"
+                        id="nova-tarefa"
+                        placeholder="Adicionar uma nova tarefa..."
+                        required
+                    >
+                </div>
+            </form>
+        </footer>
+    </div>    
+
+    <div class="modal-confirmacao" id="modal-confirmacao" hidden>
+        <section class="caixa-confirmacao">
+            <h2>Apagar tarefa?</h2>
+            <p id="mensagem-confirmacao"></p>
+            <div class="acoes-confirmacao">
+                <button type="button" class="botao-confirmacao" id="cancelar-apagamento">
+                    Cancelar
+                </button>
+                <button type="button" class="botao-confirmacao botao-confirmacao-apagar" id="confirmar-apagamento">
+                    Apagar
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Truque de magia</title>
+</head>
+<body>
+
+    <main class="painel-magia">
+
+        <label class="campo__rotulo" for="campo-letra">Letra a mover</label>
+        <input type="text" maxlength="1" required class="campo__entrada" id="campo-letra">
+
+        <label class="campo__rotulo" for="campo-numero">Quantidade de movimentos</label>
+        <input type="number" min="0" required class="campo__entrada" id="campo-numero">
+
+        <button class="botao botao--magia" id="botao-magia">Truque de Magia</button>
+
+        <button class="botao botao--resetar" id="botao-resetar">Resetar</button>
+
+    </main>
+
+    <div class="modal-magia" id="modal-magia" hidden>
+        <section class="caixa-modal-magia">
+            <h2>Truque concluído</h2>
+            <p>O programa será reiniciado.</p>
+            <button type="button" class="botao-modal-magia" id="fechar-modal-magia">
+                OK
+            </button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

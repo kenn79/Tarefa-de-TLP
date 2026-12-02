@@ -1,0 +1,554 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    cursor: url("assets/lapis.png") 2 30, pointer;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --cor-fundo: #F4F4F5;
+    --cor-pagina: #FAFAFA;
+    --cor-superficie: #FFFFFF;
+    --cor-campo: #F6F6F7;
+    --cor-sucesso: #46AF63;
+    --cor-texto: #111113;
+    --cor-texto-suave: #8A8D94;
+    --cor-borda-cartao: #EDEDEF;
+    --cor-borda-checkbox: #9D9FA5;
+    --raio-painel: 32px;
+    --padding-horizontal-painel: 28px;
+    --raio-controle: 20px;
+    --raio-botao-filtro: 16px;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: var(--cor-pagina);
+    color: var(--cor-texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.painel-tarefas {
+    --raio-cartao-interno: calc(var(--raio-painel) - var(--padding-horizontal-painel));
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--raio-painel);
+    background-color: var(--cor-superficie);
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.04);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 32px var(--padding-horizontal-painel) 28px;
+}
+
+header,
+footer {
+    flex: 0 0 auto;
+}
+
+header h1 {
+    font-size: clamp(1.9rem, 8vw, 2.5rem);
+    overflow-wrap: anywhere;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-top: 8px;
+}
+
+#data-hoje {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 28px;
+    font-size: 1rem;
+    color: var(--cor-texto-suave);
+}
+
+.lista-tarefas {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 20px 0 4px;
+}
+
+.barra-filtros {
+    width: 100%;
+    padding: 8px;
+    border-radius: var(--raio-controle);
+    background-color: var(--cor-fundo);
+}
+
+.lista-filtros {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    list-style: none;
+}
+
+.item-filtro {
+    flex: 1;
+    min-width: 0;
+}
+
+.botao-filtro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 400;
+    cursor: pointer;
+    color: var(--cor-texto-suave);
+    padding: 6px 8px;
+    width: 100%;
+    min-height: 44px;
+    line-height: 1.2;
+    text-align: center;
+    border-radius: var(--raio-botao-filtro);
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.botao-filtro:hover {
+    color: var(--cor-texto);
+}
+
+.botao-filtro.ativo {
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    font-weight: 500;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.tarefa {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 20px;
+    padding: 22px 24px;
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--raio-cartao-interno);
+    background: var(--cor-superficie);
+}
+
+.tarefa h3 {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.acoes-tarefa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+.botao-acao {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--raio-botao-filtro);
+    background: transparent;
+    cursor: pointer;
+}
+
+/* A imagem também recebe cursor global, por isso precisa desta regra própria. */
+.botao-acao.botao-apagar,
+.botao-acao.botao-apagar img {
+    cursor: url("assets/borracha.png") 2 30, pointer;
+}
+
+.botao-acao:focus-visible {
+    outline: 2px solid var(--cor-sucesso);
+    outline-offset: 3px;
+}
+
+.modal-confirmacao {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(17, 17, 19, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+.modal-confirmacao[hidden] {
+    display: none;
+}
+
+.caixa-confirmacao {
+    width: min(100%, 400px);
+    padding: 24px;
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--raio-painel);
+    background: var(--cor-superficie);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+}
+
+.caixa-confirmacao h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.caixa-confirmacao p {
+    margin-top: 10px;
+    color: var(--cor-texto-suave);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.acoes-confirmacao {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.botao-confirmacao {
+    min-height: 42px;
+    padding: 0 16px;
+    border: 1px solid var(--cor-borda-cartao);
+    border-radius: var(--raio-botao-filtro);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.botao-confirmacao-apagar {
+    border-color: #D92D20;
+    background: #D92D20;
+    color: #FFFFFF;
+}
+
+.botao-confirmacao-apagar:hover {
+    border-color: #B42318;
+    background: #B42318;
+}
+
+.acoes-tarefa img {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+
+.campo-edicao-tarefa {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 0;
+    border: 0;
+    border-bottom: 1px solid var(--cor-borda-checkbox);
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.campo-edicao-tarefa:focus {
+    border-bottom-color: var(--cor-sucesso);
+}
+
+.tarefa:has(input:checked) h3 {
+    text-decoration: line-through;
+}
+
+.tarefa input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    appearance: none;
+    border: 2px solid var(--cor-borda-checkbox);
+    border-radius: 50%;
+    cursor: pointer;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.tarefa input[type="checkbox"]:checked {
+    background-color: var(--cor-sucesso);
+    border-color: var(--cor-sucesso);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+
+.campo-adicionar-tarefa {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 16px;
+    padding: 22px 24px;
+    background: var(--cor-campo);
+    border-radius: var(--raio-cartao-interno);
+}
+
+.campo-adicionar-tarefa span {
+    font-size: 1.9rem;
+    font-weight: 300;
+    line-height: 1;
+    width: 28px;
+    text-align: center;
+    color: var(--cor-texto-suave);
+}
+
+.campo-adicionar-tarefa input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 1.05rem;
+    width: 100%;
+    min-width: 0;
+    color: var(--cor-texto);
+}
+
+.campo-adicionar-tarefa input::placeholder {
+    color: var(--cor-texto-suave);
+}
+
+/* ---------- Lista vazia ---------- */
+.lista-tarefas.lista-vazia {
+    display: flex;
+    flex-direction: column;
+}
+
+.estado-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+    padding: 16px 0;
+    text-align: center;
+}
+
+.imagem-lista-vazia {
+    width: min(160px, 40vw);
+    max-height: 28vh;
+    height: auto;
+    object-fit: contain;
+    background: transparent;
+}
+
+.mensagens-lista-vazia {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 280px;
+}
+
+.mensagens-lista-vazia h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.mensagens-lista-vazia p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--cor-texto-suave);
+    overflow-wrap: anywhere;
+}
+
+/* Em ecrãs maiores, reduz os espaços para aproveitar melhor o painel. */
+@media (min-width: 768px) {
+    .painel-tarefas {
+        --padding-horizontal-painel: clamp(20px, 2vw, 32px);
+        padding: clamp(20px, 2vw, 32px);
+    }
+
+    header h1 {
+        font-size: clamp(1.75rem, 3vw, 2.1rem);
+        margin-top: 4px;
+    }
+
+    #data-hoje {
+        margin-top: 8px;
+        margin-bottom: 16px;
+        font-size: 0.95rem;
+    }
+
+    .campo-adicionar-tarefa {
+        margin-top: 12px;
+    }
+
+    .barra-filtros {
+        padding: 6px;
+    }
+
+    .botao-filtro {
+        min-height: 40px;
+        padding: 4px 8px;
+        font-size: 0.9rem;
+    }
+
+    .lista-tarefas {
+        padding: 10px 0 0;
+    }
+
+    .tarefa {
+        gap: 16px;
+        margin-bottom: 10px;
+        padding: 16px 20px;
+    }
+
+    .tarefa h3 {
+        font-size: 1rem;
+    }
+
+    .tarefa input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+        background-size: 14px;
+    }
+
+    .estado-vazio {
+        gap: clamp(12px, 2vh, 20px);
+        padding: 8px 0;
+    }
+
+    .imagem-lista-vazia {
+        width: min(240px, 22vw);
+        max-height: 26vh;
+    }
+
+    .mensagens-lista-vazia {
+        max-width: 420px;
+    }
+
+    .mensagens-lista-vazia h2 {
+        font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+    }
+
+    .mensagens-lista-vazia p {
+        font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+    }
+}
+
+/* ---------- Telemóvel ---------- */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .painel-tarefas {
+        --raio-painel: 26px;
+        --padding-horizontal-painel: 16px;
+        border-radius: var(--raio-painel);
+        padding: 22px var(--padding-horizontal-painel) 16px;
+    }
+
+    #data-hoje {
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+    .barra-filtros {
+        padding: 6px;
+        border-radius: 18px;
+    }
+
+    .lista-filtros {
+        gap: 2px;
+    }
+
+    .botao-filtro {
+        font-size: 0.78rem;
+        padding-left: 4px;
+        padding-right: 4px;
+        min-height: 40px;
+        border-radius: 13px;
+    }
+
+    .lista-tarefas {
+        padding-top: 14px;
+    }
+
+    .tarefa {
+        gap: 14px;
+        padding: 16px;
+        margin-bottom: 10px;
+    }
+
+    .tarefa h3 {
+        font-size: 1rem;
+    }
+
+    .tarefa input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+        background-size: 14px;
+    }
+
+    .campo-adicionar-tarefa {
+        gap: 14px;
+        margin-top: 12px;
+        padding: 16px;
+    }
+
+    .campo-adicionar-tarefa span {
+        font-size: 1.6rem;
+        width: 24px;
+    }
+
+    .campo-adicionar-tarefa input {
+        font-size: 1rem; /* 16px evita zoom automático no iOS */
+    }
+
+    .estado-vazio {
+        gap: 16px;
+    }
+
+    .mensagens-lista-vazia h2 {
+        font-size: 1.05rem;
+    }
+
+    .mensagens-lista-vazia p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Ecrãs muito estreitos */
+@media (max-width: 360px) {
+    .botao-filtro {
+        font-size: 0.7rem;
+    }
+}
+
+/* Ecrãs com pouca altura (ex.: telemóvel deitado) */
+/* Em ecrãs baixos, deixa a página crescer e permite deslocamento vertical. */
+@media (max-height: 520px) {
+    body {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+        align-items: flex-start;
+    }
+
+    .painel-tarefas {
+        height: auto;
+    }
+
+    .lista-tarefas {
+        overflow: visible;
+    }
+}

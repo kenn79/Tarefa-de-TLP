@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --cor-fundo-pagina: #10091E;
+    --cor-texto: #F8F4FF;
+    --cor-painel: rgba(24, 13, 48, 0.78);
+    --cor-campo: rgba(244, 239, 255, 0.14);
+    --cor-botao-magia: #7650C8;
+    --cor-destaque: rgba(232, 197, 106, 0.7);
+    --cor-botao-resetar: rgba(244, 239, 255, 0.12);
+    --raio-painel: 24px;
+    --padding-horizontal-painel: 12px;
+    /* O raio dos controlos acompanha o espaço interno do painel. */
+    --raio-controle: calc(var(--raio-painel) - var(--padding-horizontal-painel));
+    --espacamento-campo: 12px;
+    --altura-campo: 40px;
+}
+
+* {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 16px;
+    background: url("assets/fundo.png") center/cover no-repeat;
+    background-color: var(--cor-fundo-pagina);
+}
+
+/* O painel encolhe em ecrãs estreitos sem perder a largura máxima. */
+.painel-magia {
+    border-radius: var(--raio-painel);
+    width: min(100%, 320px);
+    min-height: 320px;
+    background-color: var(--cor-painel);
+    display: flex;
+    flex-direction: column;
+    padding: 20px var(--padding-horizontal-painel) var(--padding-horizontal-painel);
+}
+
+.campo__rotulo {
+    color: var(--cor-texto);
+    margin-block-start: var(--espacamento-campo);
+}
+
+.campo__entrada {
+    padding: 15px;
+    margin-block-start: var(--espacamento-campo);
+    border: none;
+    border-radius: var(--raio-controle);
+    height: var(--altura-campo);
+    background-color: var(--cor-campo);
+    color: var(--cor-texto);
+    /* Evita o zoom automático ao focar o campo no iOS. */
+    font-size: 1rem;
+}
+
+.botao {
+    border: none;
+    border-radius: var(--raio-controle);
+}
+
+.botao--magia {
+    font-weight: 600;
+    margin: 30px 0 12px;
+    height: 45px;
+    background-color: var(--cor-botao-magia);
+    border-radius: var(--raio-controle);
+    color: var(--cor-texto);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(16, 9, 30, 0.25);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao--magia:hover {
+    background-color: #6841B5;
+    box-shadow: 0 6px 16px rgba(16, 9, 30, 0.35);
+}
+
+.botao--resetar {
+    font-weight: 600;
+    height: 30px;
+    cursor: pointer;
+    border: 1px solid rgba(244, 239, 255, 0.28);
+    background-color: var(--cor-botao-resetar);
+    color: var(--cor-texto);
+}
+
+.modal-magia {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(16, 9, 30, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.modal-magia[hidden] {
+    display: none;
+}
+
+.caixa-modal-magia {
+    width: min(100%, 360px);
+    padding: 24px;
+    border: 1px solid var(--cor-destaque);
+    border-radius: var(--raio-painel);
+    background: var(--cor-painel);
+    color: var(--cor-texto);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+.caixa-modal-magia h2 {
+    font-size: 1.25rem;
+}
+
+.caixa-modal-magia p {
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.botao-modal-magia {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: var(--raio-controle);
+    background: var(--cor-botao-magia);
+    color: var(--cor-texto);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}

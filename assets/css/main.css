@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --cor-fundo: #F3F6FA;
+    --cor-texto: #263247;
+    --cor-borda: #D9E1EC;
+    --cor-cartao-azul: #E2EAF7;
+    --cor-cartao-verde: #E1F0EA;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    gap: 50px;
+    padding: 24px 16px;
+}
+
+.segunda-tarefa,
+.primeira-tarefa {
+    text-align: center;
+    font-weight: bolder;
+    border: 1px solid var(--cor-borda);
+    border-radius: 30px;
+    height: 150px;
+    width: min(100%, 300px);
+}
+
+.primeira-tarefa {
+    background-color: var(--cor-cartao-azul);
+}
+
+.segunda-tarefa {
+    background-color: var(--cor-cartao-verde);
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+}
+
+/* Em ecrãs estreitos, os cartões ficam empilhados. */
+@media (max-width: 640px) {
+    body {
+        flex-direction: column;
+        gap: 24px;
+    }
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 20 780 940" role="img" aria-label="Sem tarefas">
+  <defs>
+    <clipPath id="prancheta">
+      <rect x="140" y="140" width="700" height="796" rx="40"/>
+    </clipPath>
+    <clipPath id="presilha">
+      <rect x="267" y="140" width="446" height="190" rx="40"/>
+    </clipPath>
+    <clipPath id="sombra-direita">
+      <rect x="650" y="0" width="400" height="1000"/>
+    </clipPath>
+  </defs>
+
+  <!-- Prancheta -->
+  <rect x="140" y="140" width="700" height="796" rx="40" fill="#D9D9DE"/>
+  <path clip-path="url(#prancheta)" fill="#ECECEF"
+        d="M140 140 H650 V700 C650 800 560 870 460 870 H140 Z"/>
+
+  <!-- Presilha -->
+  <path d="M395 140 A95 95 0 0 1 585 140 Z" fill="#46AF63"/>
+  <rect x="267" y="140" width="446" height="190" rx="40" fill="#46AF63"/>
+  <rect clip-path="url(#presilha)" x="650" y="140" width="80" height="190" fill="#38944F"/>
+
+  <!-- Rosto: sorriso discreto -->
+  <g fill="none" stroke="#2A2C31" stroke-width="54" stroke-linecap="round">
+    <path d="M318 494 Q355 476 392 476"/>
+    <path d="M588 476 Q625 476 662 494"/>
+    <path d="M404 668 Q490 706 576 668"/>
+  </g>
+  <g fill="#2A2C31">
+    <circle cx="426" cy="556" r="30"/>
+    <circle cx="553" cy="556" r="30"/>
+  </g>
+  <path clip-path="url(#sombra-direita)" d="M588 476 Q625 476 662 494" fill="none"
+        stroke="#1C1D21" stroke-width="54" stroke-linecap="round"/>
+</svg>
